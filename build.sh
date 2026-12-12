@@ -13,3 +13,6 @@ python3 tools/genhdr.py build/cave.o tools/patterns.json src/cave_gen.h
 x86_64-w64-mingw32-g++ -O2 -std=c++17 -shared -static -static-libgcc -static-libstdc++ -s \
   -o build/MinaUltrawideFix.asi src/main.cpp
 echo "built build/MinaUltrawideFix.asi"
+x86_64-w64-mingw32-g++ -O2 -std=c++17 -shared -static -static-libgcc -static-libstdc++ -s -DPROXY_VERSION \
+  -o build/version.dll src/main.cpp src/proxy_version.cpp src/version.def
+echo "built build/version.dll"

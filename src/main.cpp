@@ -328,11 +328,18 @@ static void Init()
     if (!Install()) Log("Not installed: the game was left unchanged. This game version may not be supported.");
 }
 
+#ifdef PROXY_VERSION
+bool LoadRealVersion();
+#endif
+
 BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID)
 {
     if (reason == DLL_PROCESS_ATTACH) {
         gSelf = module;
         DisableThreadLibraryCalls(module);
+#ifdef PROXY_VERSION
+        if (!LoadRealVersion()) return FALSE;
+#endif
         Init();
     }
     return TRUE;
