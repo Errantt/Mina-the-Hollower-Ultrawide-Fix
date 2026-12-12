@@ -1,5 +1,7 @@
 # Mina the Hollower Ultrawide Fix
 
+![Mina the Hollower at 3440x1440 with the fix](images/screenshot.png)
+
 A fix that makes Mina the Hollower use the full width of an ultrawide screen without stretching anything. You just see more of the world to the sides (Hor+), and the pixels stay square.
 
 Tried my best to keep it looking like something the devs could have shipped instead of being bolted on.
