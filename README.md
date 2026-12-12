@@ -49,6 +49,15 @@ I built and tested this on the GOG version. It finds the game code by pattern, n
 - A room-to-room scroll can briefly show a gap in the HUD bar.
 - Various visual inconsistencies with spanned HUD. Dialogue boxes overlap and the HUD isn't centered to the pause menu as described above. 
 
+## Reporting issues
+
+If something looks wrong, please [open an issue](https://github.com/Errantt/Mina-the-Hollower-Ultrawide-Fix/issues) and attach:
+
+- A screenshot showing the problem.
+- Your save file, ideally from close to where it happens. Saves are in `%APPDATA%\Yacht Club Games\Mina the Hollower\` (paste that into the File Explorer address bar). Zip up the folder's contents and attach the zip.
+- `MinaUltrawideFix.log` and `MinaUltrawideFix.ini` from the game folder.
+- Your resolution, and whether you're on Steam or GOG.
+
 ## AI disclosure
 
 Claude was used heavily for this project. It did most of the reverse engineering, wrote the assembly, and the loader code. I did the testing on real hardware, made the calls on how things should look and behave, and caught what was broken along the way. 
