@@ -2,17 +2,17 @@
 
 A fix that makes Mina the Hollower use the full width of an ultrawide screen without stretching anything. You just see more of the world to the sides (Hor+), and the pixels stay square.
 
-I have a 3440x1440 monitor and the game pillarboxes to 16:9, so I wanted to fix that. I tried to keep it looking like something the devs could have shipped, not something bolted on.
+Tried my best to keep it looking like something the devs could have shipped instead of being bolted on.
 
 ## What it does
 
-- Gameplay fills the whole width of a 21:9 screen, at the game's own integer pixel scale.
-- Rooms that are narrower than your screen open up only to their own width, so you never see past the edge of a room. The rest stays black.
+- Gameplay fills the whole width of a 21:9 screen, at the game's own integer pixel scale. 32:9 seems to work as well and was tested a little bit but should be considered somewhat experimental. 
+- Rooms that are narrower than your screen open up only to their own width, so you never see past the edge of a room. The rest stays black. 
 - Cutscenes stay 16:9 with black bars on the sides, the way they were made.
 - The HUD stays in the middle 16:9 area by default, and the black HUD bar along the bottom runs the full width of the screen.
 - Menus, the pause screen and loading screens look the same as they do at 16:9.
 
-There's also an optional spanned HUD that pushes the HUD out to the screen edges. It works, but the dialogue box is still 16:9, so it sits on top of the middle of the HUD and the portrait frame can overlap the item icons. If that doesn't bother you, turn it on in the INI.
+There's also an optional spanned HUD that pushes the HUD out to the screen edges. It works, but various elements are still 16:9 so there can be some inconsistency from the normal game. Dialogue boxes over HUD elements and the HUD elements not aligning in the pause menu are the two I've caught. If that doesn't bother you, turn it on in the INI.
 
 ## Install
 
@@ -26,7 +26,7 @@ If something isn't working, check `MinaUltrawideFix.log` in the game folder. It 
 
 ## Settings
 
-Everything lives in `MinaUltrawideFix.ini`, and each option is explained in there. The main ones:
+Editable in `MinaUltrawideFix.ini`. Each option is explained in within the .ini. The main ones:
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -43,15 +43,11 @@ I built and tested this on the GOG version. It finds the game code by pattern, n
 ## Known issues
 
 - A room-to-room scroll can briefly show a gap in the HUD bar.
-- The spanned HUD has the dialogue overlap described above.
-
-## Building
-
-The game code changes started out as a Cheat Engine table (`cave/MinaUltrawide.CT`). `build.sh` turns that table into the ASI on Linux with mingw-w64, and there's a short explanation of each step at the top of that file. If a game update breaks the patterns, `tools/genpat.py` can regenerate them from the new exe.
+- Various visual inconsistencies with spanned HUD. Dialogue boxes overlap and the HUD isn't centered to the pause menu as described above. 
 
 ## AI disclosure
 
-I made this with a lot of help from AI (Claude). It did most of the reverse engineering, wrote the assembly and the loader code, and also drafted this README. I did the testing on real hardware, made the calls on how things should look and behave, and caught what was broken along the way. I'm being upfront about it because I think people should know.
+Claude was used heavily for this project. It did most of the reverse engineering, wrote the assembly, and the loader code. I did the testing on real hardware, made the calls on how things should look and behave, and caught what was broken along the way. 
 
 ## Thanks
 
