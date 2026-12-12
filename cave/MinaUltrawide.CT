@@ -1,0 +1,1856 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>0</ID>
+      <Description>"Mina Hor+ v39 ALWAYS-WIDE (all-in-one) [F8 toggles]"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{ Mina the Hollower - Hor+ prototype v19 (menus laid out 16:9, HUD follows the real HUD, always renders full width, world clipped to the bars, even-pixel bar slide, bottom-band only, HUD anchoring, recentres on pause, wide HUD strip) (GOG build 59723275829413105)
+  - Render size = width*scale x 144*scale
+  - Camera virtual width (exe+101A40C) follows the same width
+  - Rooms narrower than the screen are centred
+  - Auto 16:9: if the gameplay camera's room-clamp code hasn't run for
+    'ttl' render checks (cinematics), width falls back to 256.
+  Memory-only. Untick to restore. }
+
+[ENABLE]
+aobscanmodule(minaChk,MinaTheHollower.exe,8B C2 8D 0C D2 C1 E0 08 C1 E1 04)
+aobscanmodule(minaMk,MinaTheHollower.exe,8B FA 8D 34 D2 C1 E7 08 C1 E6 04)
+aobscanmodule(minaScl,MinaTheHollower.exe,F3 0F 59 0D E0 90 56 00 8B C7)
+aobscanmodule(minaCam,MinaTheHollower.exe,72 16 F6 00 01 74 11 F3 0F 10 54 24 40)
+aobscanmodule(minaHud,MinaTheHollower.exe,48 8B 0C DE 48 8D 54 24 30 48 8B 01 FF 50 08)
+aobscanmodule(minaClamp,MinaTheHollower.exe,8B 05 ED 98 6B 00 0F 57)
+aobscanmodule(minaClip,MinaTheHollower.exe,48 C7 00 09 00 00 00 EB 2B)
+alloc(minaCave,$8000,minaChk)
+label(clipCode)
+label(facDone)
+label(hudfac)
+label(hudvis)
+label(dlgH)
+label(dlgHdbg)
+label(dlgN)
+label(dlgNdbg)
+label(dlgon)
+label(dlgThr)
+label(dlgvis)
+label(dlgOcnt)
+label(pauseNo)
+label(hudWide)
+label(clipNeedX)
+label(pausedF)
+registersymbol(pausedF)
+label(stripclip)
+registersymbol(stripclip)
+label(stripPx)
+registersymbol(stripPx)
+label(clipY)
+registersymbol(clipY)
+label(nhSkip)
+label(hudScl)
+registersymbol(hudScl)
+label(nhN)
+registersymbol(nhN)
+label(nhNdbg)
+registersymbol(nhNdbg)
+label(stripwide)
+registersymbol(stripwide)
+label(minaCaveStubs)
+registersymbol(hudWide)
+label(nbEnt0)
+label(nbRet0)
+label(nbOut0)
+label(nbSet0)
+label(nbEnt1)
+label(nbRet1)
+label(nbOut1)
+label(nbSet1)
+label(nbEnt2)
+label(nbRet2)
+label(nbOut2)
+label(nbSet2)
+label(nbEnt3)
+label(nbRet3)
+label(nbOut3)
+label(nbSet3)
+label(nbEnt4)
+label(nbRet4)
+label(nbOut4)
+label(nbSet4)
+label(nbEnt5)
+label(nbRet5)
+label(nbOut5)
+label(nbSet5)
+label(nativehud)
+registersymbol(nativehud)
+label(hudWf)
+registersymbol(hudWf)
+label(hudPx)
+registersymbol(hudPx)
+label(wlNot3)
+label(wlUp)
+label(wlHit)
+label(rootDone)
+label(rootUp)
+label(rootSet)
+label(hudroot)
+registersymbol(hudroot)
+label(hudlvl)
+registersymbol(hudlvl)
+label(descN)
+registersymbol(descN)
+label(descNdbg)
+registersymbol(descNdbg)
+label(hA)
+registersymbol(hA)
+label(hB)
+registersymbol(hB)
+label(hC)
+registersymbol(hC)
+label(hD)
+registersymbol(hD)
+label(hAdbg)
+registersymbol(hAdbg)
+label(hBdbg)
+registersymbol(hBdbg)
+label(hCdbg)
+registersymbol(hCdbg)
+label(hDdbg)
+registersymbol(hDdbg)
+label(binB)
+registersymbol(binB)
+label(binC)
+registersymbol(binC)
+label(pauseon)
+registersymbol(pauseon)
+label(pauseCnt)
+registersymbol(pauseCnt)
+label(dlgO)
+registersymbol(dlgO)
+label(dlgOdbg)
+registersymbol(dlgOdbg)
+label(dlgCnt)
+registersymbol(dlgCnt)
+label(dlgsnap)
+registersymbol(dlgsnap)
+label(dlgSkip)
+label(dlgNo)
+registersymbol(dlgH)
+registersymbol(dlgHdbg)
+registersymbol(dlgN)
+registersymbol(dlgNdbg)
+registersymbol(dlgon)
+registersymbol(dlgThr)
+registersymbol(dlgvis)
+label(uiwide)
+label(uiwdbg)
+label(uiwNo)
+registersymbol(uiwide)
+registersymbol(uiwdbg)
+label(hudvisDone)
+registersymbol(hudvis)
+label(fitroom)
+registersymbol(fitroom)
+label(bmAll)
+label(bmHud)
+label(bmHudLast)
+label(bmAllDbg)
+label(bmHudDbg)
+registersymbol(bmAllDbg)
+registersymbol(bmHudDbg)
+label(hudwl)
+label(hudmatch)
+label(hudmatchdbg)
+label(hudOwnOk)
+registersymbol(hudwl)
+registersymbol(hudmatchdbg)
+label(hbseen)
+label(hbseendbg)
+label(hbneed)
+registersymbol(hbseendbg)
+registersymbol(hbneed)
+label(hbnode)
+label(hbvt)
+label(hbY)
+label(hbLow)
+label(hbTop)
+label(hbFull)
+label(hudOne)
+label(hbCode)
+label(hbRet)
+label(wideStubs)
+label(ws0)
+label(wsr0)
+label(ws1)
+label(wsr1)
+label(ws2)
+label(wsr2)
+label(ws3)
+label(wsr3)
+label(ws4)
+label(wsr4)
+label(ws5)
+label(wsr5)
+label(ws6)
+label(wsr6)
+label(ws7)
+label(wsr7)
+registersymbol(hudfac)
+registersymbol(hbY)
+registersymbol(hbLow)
+registersymbol(hbTop)
+registersymbol(hbFull)
+registersymbol(minaHb)
+aobscanmodule(minaHb,MinaTheHollower.exe,48 89 46 58 45 33 C0 48 8B 48 10)
+label(clampCode)
+label(clampRet)
+label(clipDone)
+label(clipRet)
+label(cliprect)
+label(clipf)
+label(clipon)
+registersymbol(clipon)
+registersymbol(minaClamp)
+registersymbol(minaClip)
+label(hudmode)
+label(hudthr)
+label(hudHalf)
+label(hudCode)
+label(hudPlain)
+label(hudLeft)
+label(hudShift)
+label(hudRet)
+label(hudw)
+label(hudlive)
+label(hudstep)
+label(hudTgt0)
+label(hudTgtSet)
+label(hudGrow)
+label(hudSnap)
+label(hudDone)
+label(hudCall)
+label(hudy)
+label(fadecnt)
+label(fadeevery)
+registersymbol(fadeevery)
+label(hudCentre)
+registersymbol(hudy)
+registersymbol(hudw)
+registersymbol(hudlive)
+registersymbol(hudstep)
+registersymbol(hudmode)
+registersymbol(hudthr)
+registersymbol(minaHud)
+label(basew)
+label(automode)
+label(ttl)
+label(curw)
+label(roomw)
+label(accw)
+label(tick)
+label(chkNoReset)
+label(haveBase)
+label(setTarget)
+label(clrAcc)
+label(fadeGrow)
+label(fadeSnap)
+label(fadeDone)
+label(autow)
+label(targetw)
+label(fadestep)
+label(camNoRaise)
+label(camNoRaise2)
+label(camSkipRoom)
+label(dbgHalfX)
+label(dbgHalfY)
+label(dbgFlags)
+label(dbgCam)
+label(chkCode)
+label(mkCode)
+label(sclCode)
+label(camCode)
+label(camCenter)
+label(chkRet)
+label(mkRet)
+label(sclRet)
+label(camRet)
+registersymbol(basew)
+registersymbol(automode)
+registersymbol(ttl)
+registersymbol(curw)
+registersymbol(roomw)
+registersymbol(autow)
+registersymbol(targetw)
+registersymbol(fadestep)
+registersymbol(accw)
+registersymbol(dbgHalfX)
+registersymbol(dbgHalfY)
+registersymbol(dbgFlags)
+registersymbol(dbgCam)
+registersymbol(minaChk)
+registersymbol(minaMk)
+registersymbol(minaScl)
+registersymbol(minaCam)
+
+minaCave:
+basew:
+  dd 0
+automode:
+  dd 1
+ttl:
+  dd #30
+curw:
+  dd #256
+roomw:
+  dd #344
+accw:
+  dd 0
+tick:
+  dd 0
+autow:
+  dd #256
+targetw:
+  dd #256
+fadestep:
+  dd 2
+hudmode:
+  dd 0
+hudthr:
+  dd (float)6.4
+hudHalf:
+  dd (float)0.5
+hudw:
+  dd 0
+hudlive:
+  dd 0
+hudstep:
+  dd 2
+hudy:
+  dd (float)-4.0
+fadecnt:
+  dd 0
+fadeevery:
+  dd 2
+clipon:
+  dd 1
+clipf:
+  dd 0
+cliprect:
+  dd 0,0,0,0
+hudfac:
+  dd 0
+hbnode:
+  dq 0
+hbvt:
+  dq 0
+hbY:
+  dd 0
+hbLow:
+  dd (float)-7.8
+hbTop:
+  dd (float)-2.0
+hbFull:
+  dd (float)-5.0
+hudOne:
+  dd (float)1.0
+hbseen:
+  dd 0
+hbseendbg:
+  dd 0
+hbneed:
+  dd 0
+hudwl:
+  dd 2
+fitroom:
+  dd 1
+hudvis:
+  dd 0
+uiwide:
+  dd 0
+uiwdbg:
+  dd 0
+dlgH:
+  dd 0
+dlgHdbg:
+  dd 0
+dlgN:
+  dd 0
+dlgNdbg:
+  dd 0
+dlgon:
+  dd 0
+dlgThr:
+  dd (float)3.0
+dlgvis:
+  dd 0
+dlgO:
+  dd 0
+dlgOdbg:
+  dd 0
+dlgCnt:
+  dd #60
+dlgsnap:
+  dd 1
+hA:
+  dd 0
+hB:
+  dd 0
+hC:
+  dd 0
+hD:
+  dd 0
+hAdbg:
+  dd 0
+hBdbg:
+  dd 0
+hCdbg:
+  dd 0
+hDdbg:
+  dd 0
+binB:
+  dd (float)-6.0
+binC:
+  dd (float)-7.2
+pauseon:
+  dd 1
+pauseCnt:
+  dd #150
+hudroot:
+  dq 0
+hudlvl:
+  dd 0
+descN:
+  dd 0
+descNdbg:
+  dd 0
+nativehud:
+  dd 0
+hudWf:
+  dd (float)256
+hudPx:
+  dd (float)-128
+hudWide:
+  dd (float)256
+hudScl:
+  dd (float)1
+nhN:
+  dd 0
+nhNdbg:
+  dd 0
+stripwide:
+  dd 0
+stripclip:
+  dd 1
+stripPx:
+  dd #16
+clipY:
+  dd 0
+pausedF:
+  dd 0
+bmAll:
+  dd 0
+bmHud:
+  dd 0
+bmHudLast:
+  dd 0
+bmAllDbg:
+  dd 0
+bmHudDbg:
+  dd 0
+hudmatch:
+  dd 0
+hudmatchdbg:
+  dd 0
+dbgHalfX:
+  dd 0
+dbgHalfY:
+  dd 0
+dbgFlags:
+  dd 0
+dbgCam:
+  dq 0
+
+chkCode:
+  mov eax,[basew]
+  test eax,eax
+  jnz haveBase
+  mov eax,[rcx+18]
+  mov ecx,edx
+  xor edx,edx
+  div ecx
+  mov edx,ecx
+  and eax,FFFFFFFE
+  cmp eax,#256
+  jge haveBase
+  mov eax,#256
+haveBase:
+  mov [autow],eax
+  cmp dword ptr [automode],0
+  je setTarget
+  cmp dword ptr [ttl],0
+  jle chkNoReset
+  dec dword ptr [ttl]
+  inc dword ptr [tick]
+  cmp dword ptr [tick],#10
+  jl chkNoReset
+  mov dword ptr [tick],0
+  mov ecx,[accw]
+  test ecx,ecx
+  jz clrAcc
+  mov [roomw],ecx
+clrAcc:
+  mov dword ptr [accw],0
+chkNoReset:
+  cmp eax,[roomw]
+  jle setTarget
+  mov eax,#256
+  cmp dword ptr [fitroom],0
+  je setTarget
+  cmp dword ptr [hudvis],0
+  jle setTarget
+  mov eax,[roomw]
+  and eax,FFFFFFFE
+  cmp eax,#256
+  jge setTarget
+  mov eax,#256
+setTarget:
+  mov [targetw],eax
+  mov eax,[curw]
+  mov ecx,[fadestep]
+  test ecx,ecx
+  jz fadeSnap
+  inc ecx
+  and ecx,FFFFFFFE
+  cmp eax,[targetw]
+  je fadeDone
+  inc dword ptr [fadecnt]
+  push rax
+  mov eax,[fadecnt]
+  cmp eax,[fadeevery]
+  pop rax
+  jl fadeDone
+  mov dword ptr [fadecnt],0
+  cmp eax,[targetw]
+  jl fadeGrow
+  sub eax,ecx
+  cmp eax,[targetw]
+  jge fadeDone
+  jmp fadeSnap
+fadeGrow:
+  add eax,ecx
+  cmp eax,[targetw]
+  jle fadeDone
+fadeSnap:
+  mov eax,[targetw]
+fadeDone:
+  mov [curw],eax
+  push rax
+  push rcx
+  mov ecx,[autow]
+  sub ecx,#256
+  cmp dword ptr [hudmode],0
+  je hudTgt0
+  jmp hudTgtSet
+hudTgt0:
+  xor ecx,ecx
+hudTgtSet:
+  movss xmm0,[dlgH]
+  movss [dlgHdbg],xmm0
+  xorps xmm1,xmm1
+  movss [dlgH],xmm1
+  mov eax,[dlgN]
+  mov [dlgNdbg],eax
+  mov dword ptr [dlgN],0
+  mov eax,[dlgO]
+  mov [dlgOdbg],eax
+  mov dword ptr [dlgO],0
+  mov eax,[hA]
+  mov [hAdbg],eax
+  mov dword ptr [hA],0
+  mov eax,[hB]
+  mov [hBdbg],eax
+  mov dword ptr [hB],0
+  mov eax,[hC]
+  mov [hCdbg],eax
+  mov dword ptr [hC],0
+  mov eax,[hD]
+  mov [hDdbg],eax
+  mov dword ptr [hD],0
+  mov eax,[descN]
+  mov [descNdbg],eax
+  mov dword ptr [descN],0
+  mov qword ptr [hudroot],0
+  mov rax,[hbnode]
+  test rax,rax
+  jz rootDone
+  push rdx
+  mov rdx,[hbvt]
+  cmp [rax],rdx
+  pop rdx
+  jne rootDone
+  mov rax,[rax+10]
+  test rax,rax
+  jz rootDone
+  push rcx
+  mov ecx,[hudlvl]
+rootUp:
+  test ecx,ecx
+  jle rootSet
+  cmp qword ptr [rax+10],0
+  je rootSet
+  mov rax,[rax+10]
+  dec ecx
+  jmp rootUp
+rootSet:
+  pop rcx
+  mov [hudroot],rax
+rootDone:
+  mov eax,#256
+  cmp dword ptr [nativehud],0
+  je @f
+  mov eax,[autow]
+@@:
+  cvtsi2ss xmm0,eax
+  movss [hudWide],xmm0
+  mov eax,#256
+  cvtsi2ss xmm1,eax
+  movss xmm2,xmm0
+  divss xmm2,xmm1
+  movss [hudScl],xmm2
+  mov eax,[nhN]
+  mov [nhNdbg],eax
+  mov dword ptr [nhN],0
+  mulss xmm0,[hudHalf]
+  xorps xmm1,xmm1
+  subss xmm1,xmm0
+  movss [hudPx],xmm1
+  mov dword ptr [pausedF],0
+  mov eax,[hudmatch]
+  test eax,eax
+  jz @f
+  cmp eax,[pauseCnt]
+  jge @f
+  mov dword ptr [pausedF],1
+@@:
+  cmp dword ptr [pauseon],0
+  je pauseNo
+  mov eax,[hudmatch]
+  test eax,eax
+  jz pauseNo
+  cmp eax,[pauseCnt]
+  jge pauseNo
+  xor ecx,ecx
+pauseNo:
+  mov eax,[dlgOdbg]
+  cmp dword ptr [dlgon],0
+  je dlgNo
+  cmp eax,[dlgCnt]
+  jle @f
+  mov dword ptr [dlgvis],#6
+@@:
+  cmp dword ptr [dlgvis],0
+  jle dlgNo
+  dec dword ptr [dlgvis]
+  xor ecx,ecx
+  cmp dword ptr [dlgsnap],0
+  je dlgNo
+  mov dword ptr [hudw],0
+dlgNo:
+  mov eax,[hudw]
+  cmp eax,ecx
+  je hudDone
+  jl hudGrow
+  sub eax,[hudstep]
+  cmp eax,ecx
+  jge hudDone
+  jmp hudSnap
+hudGrow:
+  add eax,[hudstep]
+  cmp eax,ecx
+  jle hudDone
+hudSnap:
+  mov eax,ecx
+hudDone:
+  cmp dword ptr [hudstep],0
+  jne @f
+  mov eax,ecx
+@@:
+  mov [hudw],eax
+  mov dword ptr [hudfac],0
+  mov rcx,[hbnode]
+  test rcx,rcx
+  jz facDone
+  mov rax,[hbvt]
+  cmp [rcx],rax
+  jne facDone
+  mov rax,[rcx+60]
+  test rax,rax
+  jz facDone
+  movss xmm0,[rax+34]
+  movss [hbY],xmm0
+  comiss xmm0,[hbLow]
+  jb facDone
+  movss xmm1,[hbTop]
+  subss xmm1,xmm0
+  movss xmm2,[hbTop]
+  subss xmm2,[hbFull]
+  divss xmm1,xmm2
+  xorps xmm2,xmm2
+  maxss xmm1,xmm2
+  minss xmm1,[hudOne]
+  movss [hudfac],xmm1
+facDone:
+  mov eax,[hudmatch]
+  mov [hudmatchdbg],eax
+  mov dword ptr [hudmatch],0
+  mov eax,[bmAll]
+  mov [bmAllDbg],eax
+  mov dword ptr [bmAll],0
+  mov eax,[bmHud]
+  mov [bmHudDbg],eax
+  mov dword ptr [bmHud],0
+  test eax,eax
+  jz @f
+  mov [bmHudLast],eax
+@@:
+  mov eax,[hbseen]
+  mov [hbseendbg],eax
+  test eax,eax
+  jz @f
+  mov dword ptr [hudvis],#30
+  jmp hudvisDone
+@@:
+  cmp dword ptr [hudvis],0
+  jle hudvisDone
+  dec dword ptr [hudvis]
+hudvisDone:
+  mov eax,[hbseendbg]
+  mov dword ptr [hbseen],0
+  cmp dword ptr [hbneed],0
+  je @f
+  test eax,eax
+  jnz @f
+  mov dword ptr [hudfac],0
+@@:
+  pop rcx
+  pop rax
+  cmp dword ptr [uiwide],0
+  je uiwNo
+  cmp dword ptr [hudvis],0
+  jle uiwNo
+  mov eax,[autow]
+uiwNo:
+  mov [uiwdbg],eax
+  mov ["MinaTheHollower.exe"+101A40C],eax
+  mov eax,[autow]
+  imul eax,edx
+  lea ecx,[rdx+rdx*8]
+  shl ecx,4
+  jmp chkRet
+
+minaCaveStubs:
+nbEnt0:
+  push rax
+  push rcx
+  mov rax,[rsp+10]
+  mov rcx,"MinaTheHollower.exe"+9FA490
+  cmp rax,rcx
+  jb nbOut0
+  mov rcx,"MinaTheHollower.exe"+A031E0
+  cmp rax,rcx
+  jae nbOut0
+  mov eax,[hudWide]
+  jmp nbSet0
+nbOut0:
+  mov eax,43800000
+nbSet0:
+  mov [hudWf],eax
+  pop rcx
+  pop rax
+  db 48 8B C4 55 41 54
+  jmp nbRet0
+
+nbEnt1:
+  push rax
+  push rcx
+  mov rax,[rsp+10]
+  mov rcx,"MinaTheHollower.exe"+9FA490
+  cmp rax,rcx
+  jb nbOut1
+  mov rcx,"MinaTheHollower.exe"+A031E0
+  cmp rax,rcx
+  jae nbOut1
+  mov eax,[hudWide]
+  jmp nbSet1
+nbOut1:
+  mov eax,43800000
+nbSet1:
+  mov [hudWf],eax
+  pop rcx
+  pop rax
+  db 48 8B C4 48 89 58 08
+  jmp nbRet1
+
+nbEnt2:
+  push rax
+  push rcx
+  mov rax,[rsp+10]
+  mov rcx,"MinaTheHollower.exe"+9FA490
+  cmp rax,rcx
+  jb nbOut2
+  mov rcx,"MinaTheHollower.exe"+A031E0
+  cmp rax,rcx
+  jae nbOut2
+  mov eax,[hudWide]
+  jmp nbSet2
+nbOut2:
+  mov eax,43800000
+nbSet2:
+  mov [hudWf],eax
+  pop rcx
+  pop rax
+  db 48 8B C4 48 89 58 08
+  jmp nbRet2
+
+nbEnt3:
+  push rax
+  push rcx
+  mov rax,[rsp+10]
+  mov rcx,"MinaTheHollower.exe"+9FA490
+  cmp rax,rcx
+  jb nbOut3
+  mov rcx,"MinaTheHollower.exe"+A031E0
+  cmp rax,rcx
+  jae nbOut3
+  mov eax,[hudWide]
+  jmp nbSet3
+nbOut3:
+  mov eax,43800000
+nbSet3:
+  mov [hudWf],eax
+  pop rcx
+  pop rax
+  db 48 8B C4 53 48 81 EC 90 00 00 00
+  jmp nbRet3
+
+nbEnt4:
+  push rax
+  push rcx
+  mov rax,[rsp+10]
+  mov rcx,"MinaTheHollower.exe"+9FA490
+  cmp rax,rcx
+  jb nbOut4
+  mov rcx,"MinaTheHollower.exe"+A031E0
+  cmp rax,rcx
+  jae nbOut4
+  mov eax,[hudWide]
+  jmp nbSet4
+nbOut4:
+  mov eax,43800000
+nbSet4:
+  mov [hudWf],eax
+  pop rcx
+  pop rax
+  db 48 8B C4 48 89 58 18
+  jmp nbRet4
+
+nbEnt5:
+  push rax
+  push rcx
+  mov eax,[hudWide]
+  jmp nbSet5
+nbOut5:
+  mov eax,43800000
+nbSet5:
+  mov [hudWf],eax
+  pop rcx
+  pop rax
+  db 48 8B C4 48 89 50 10
+  jmp nbRet5
+
+mkCode:
+  mov edi,[autow]
+  imul edi,edx
+  lea esi,[rdx+rdx*8]
+  shl esi,4
+  jmp mkRet
+
+sclCode:
+  cvtsi2ss xmm0,dword ptr [autow]
+  mulss xmm1,xmm0
+  xorps xmm0,xmm0
+  jmp sclRet
+
+camCode:
+  mov dword ptr [ttl],#30
+  mov dword ptr [hudlive],3
+  movss xmm0,[rdi]
+  subss xmm0,[rsp+40]
+  xorps xmm1,xmm1
+  subss xmm1,xmm0
+  maxss xmm0,xmm1
+  comiss xmm0,xmm7
+  ja camSkipRoom
+  movaps xmm0,xmm7
+  addss xmm0,xmm7
+  divss xmm0,["MinaTheHollower.exe"+101A3FC]
+  push rcx
+  cvtss2si ecx,xmm0
+  and ecx,FFFFFFFE
+  cmp ecx,[accw]
+  jle camNoRaise
+  mov [accw],ecx
+camNoRaise:
+  cmp ecx,[roomw]
+  jle camNoRaise2
+  mov [roomw],ecx
+camNoRaise2:
+  pop rcx
+camSkipRoom:
+  movss [dbgHalfX],xmm7
+  movss [dbgHalfY],xmm6
+  mov [dbgCam],rbx
+  push rcx
+  movzx ecx,byte ptr [rax]
+  mov [dbgFlags],ecx
+  pop rcx
+  movss xmm1,[rsp+40]
+  comiss xmm9,xmm7
+  jae camCenter
+  movaps xmm0,xmm1
+  subss xmm1,xmm7
+  addss xmm0,xmm7
+  addss xmm1,xmm9
+  subss xmm0,xmm9
+  movaps xmm2,xmm1
+  maxss xmm1,xmm0
+  minss xmm2,xmm0
+  minss xmm1,[rdi]
+  maxss xmm2,xmm1
+  jmp camRet
+camCenter:
+  movaps xmm2,xmm1
+  jmp camRet
+
+hudCode:
+  mov rcx,[rsi+rbx*8]
+  lea rdx,[rsp+30]
+  mov rax,"MinaTheHollower.exe"+5257100
+  cmp r14,rax
+  jne hudPlain
+  mov rax,[hbnode]
+  test rax,rax
+  jz @f
+  add rax,58
+  cmp rcx,rax
+  jne @f
+  mov dword ptr [hbseen],1
+@@:
+  mov rax,"MinaTheHollower.exe"+EDD330
+  cmp [rcx],rax
+  jne dlgSkip
+  mov r10,[rcx+8]
+  test r10,r10
+  jz dlgSkip
+  movss xmm0,[r10+34]
+  comiss xmm0,[hudy]
+  jae dlgSkip
+  inc dword ptr [dlgN]
+  movss xmm0,[r10+14]
+  xorps xmm2,xmm2
+  subss xmm2,xmm0
+  maxss xmm0,xmm2
+  maxss xmm0,[dlgH]
+  movss [dlgH],xmm0
+dlgSkip:
+  mov r9d,1
+  mov r10,rcx
+  mov ecx,r12d
+  shl r9d,cl
+  mov rcx,r10
+  or [bmAll],r9d
+  xor r11d,r11d
+  mov rax,[hbnode]
+  test rax,rax
+  jz @f
+  mov rax,[rax+10]
+  cmp [rcx-48],rax
+  jne @f
+  or [bmHud],r9d
+  inc dword ptr [hudmatch]
+  mov r11d,1
+@@:
+  test r11d,r11d
+  jnz dlgOcnt
+  mov r10,[rcx+8]
+  test r10,r10
+  jz dlgOcnt
+  movss xmm0,[r10+34]
+  comiss xmm0,[hudy]
+  jb @f
+  inc dword ptr [hA]
+  jmp dlgOcnt
+@@:
+  inc dword ptr [dlgO]
+  comiss xmm0,[binB]
+  jb @f
+  inc dword ptr [hB]
+  jmp dlgOcnt
+@@:
+  comiss xmm0,[binC]
+  jb @f
+  inc dword ptr [hC]
+  jmp dlgOcnt
+@@:
+  inc dword ptr [hD]
+dlgOcnt:
+  cmp dword ptr [nativehud],0
+  je nhSkip
+  cmp dword ptr [stripwide],0
+  je nhSkip
+  test r11d,r11d
+  jz nhSkip
+  mov rax,"MinaTheHollower.exe"+EDD330
+  cmp [rcx],rax
+  jne nhSkip
+  mov r8,[rcx+8]
+  test r8,r8
+  jz nhSkip
+  movss xmm0,[r8+34]
+  comiss xmm0,[hudy]
+  jae nhSkip
+  inc dword ptr [nhN]
+  sub rsp,40
+  movups xmm0,[r8]
+  movups [rsp+20],xmm0
+  mov [rsp+38],r8
+  movss xmm1,[hudScl]
+  shufps xmm1,xmm1,0
+  mulps xmm0,xmm1
+  movups [r8],xmm0
+  mov rax,[rcx]
+  call qword ptr [rax+8]
+  mov r8,[rsp+38]
+  movups xmm0,[rsp+20]
+  movups [r8],xmm0
+  add rsp,40
+  jmp hudRet
+nhSkip:
+  cmp dword ptr [hudwl],0
+  je hudOwnOk
+  cmp dword ptr [hudwl],3
+  jne wlNot3
+  mov r10,[hudroot]
+  test r10,r10
+  jz hudPlain
+  lea rax,[rcx-58]
+  mov r8,[rax]
+  mov r9,"MinaTheHollower.exe"
+  cmp r8,r9
+  jb hudPlain
+  add r9,1200000
+  cmp r8,r9
+  jae hudPlain
+  test dword ptr [rax+18],800
+  jz hudPlain
+  mov r8d,#24
+wlUp:
+  mov rax,[rax+10]
+  test rax,rax
+  jz hudPlain
+  cmp rax,r10
+  je wlHit
+  dec r8d
+  jnz wlUp
+  jmp hudPlain
+wlHit:
+  inc dword ptr [descN]
+  jmp hudOwnOk
+wlNot3:
+  cmp dword ptr [hudwl],1
+  jne @f
+  test r11d,r11d
+  jz hudPlain
+  jmp hudOwnOk
+@@:
+  test [bmHudLast],r9d
+  jz hudPlain
+hudOwnOk:
+  mov eax,[hudw]
+  test eax,eax
+  jle hudPlain
+  mov r8,[rcx+8]
+  test r8,r8
+  jz hudPlain
+  sub rsp,40
+  movups xmm0,[r8]
+  movups [rsp+20],xmm0
+  mov eax,[r8+30]
+  mov [rsp+30],eax
+  mov [rsp+38],r8
+  mov eax,[hudw]
+  cvtsi2ss xmm1,eax
+  mulss xmm1,[hudHalf]
+  mulss xmm1,["MinaTheHollower.exe"+101A3FC]
+  mulss xmm1,[hudfac]
+  movss xmm0,[r8+30]
+  movss xmm4,[r8+34]
+  comiss xmm4,[hudy]
+  jae hudCentre
+  movss xmm2,[hudthr]
+  comiss xmm0,xmm2
+  ja hudShift
+  xorps xmm3,xmm3
+  subss xmm3,xmm2
+  comiss xmm0,xmm3
+  jb hudLeft
+hudCentre:
+  // centre piece: widen plain rectangles (HUD strip, fades, dims) to the full width
+  mov rax,"MinaTheHollower.exe"+EDD330
+  cmp [rcx],rax
+  jne hudCall
+  cvtsi2ss xmm1,dword ptr [hudw]
+  mulss xmm1,[hudfac]
+  mov eax,#256
+  cvtsi2ss xmm2,eax
+  addss xmm1,xmm2
+  divss xmm1,xmm2
+  shufps xmm1,xmm1,0
+  movups xmm0,[r8]
+  mulps xmm0,xmm1
+  movups [r8],xmm0
+  jmp hudCall
+hudLeft:
+  xorps xmm3,xmm3
+  subss xmm3,xmm1
+  movaps xmm1,xmm3
+hudShift:
+  addss xmm0,xmm1
+  movss [r8+30],xmm0
+hudCall:
+  mov rax,[rcx]
+  call qword ptr [rax+8]
+  mov r8,[rsp+38]
+  movups xmm0,[rsp+20]
+  movups [r8],xmm0
+  mov eax,[rsp+30]
+  mov [r8+30],eax
+  add rsp,40
+  jmp hudRet
+hudPlain:
+  mov rax,[rcx]
+  call qword ptr [rax+8]
+  jmp hudRet
+
+hbCode:
+  mov [rsi+58],rax
+  cmp byte ptr [rsi+278],0
+  jne @f
+  mov [hbnode],rax
+  mov rcx,[rax]
+  mov [hbvt],rcx
+@@:
+  xor r8d,r8d
+  jmp hbRet
+
+wideStubs:
+ws0:
+  mov eax,[autow]
+  jmp wsr0
+ws1:
+  mov eax,[autow]
+  jmp wsr1
+ws2:
+  mov eax,[autow]
+  jmp wsr2
+ws3:
+  mov eax,[autow]
+  jmp wsr3
+ws4:
+  mov eax,[autow]
+  jmp wsr4
+ws5:
+  mov eax,[autow]
+  jmp wsr5
+ws6:
+  mov ecx,[autow]
+  jmp wsr6
+ws7:
+  mov eax,[autow]
+  jmp wsr7
+
+clampCode:
+  mov eax,[curw]
+  jmp clampRet
+
+clipCode:
+  mov qword ptr [rax],9
+  cmp dword ptr [clipon],0
+  je clipDone
+  mov rcx,[r14+10]
+  test rcx,rcx
+  jz clipDone
+  mov rdx,"MinaTheHollower.exe"+108BAB0
+  cmp rcx,rdx
+  je clipDone
+  mov dword ptr [clipY],0
+  cmp dword ptr [stripclip],0
+  je @f
+  cmp dword ptr [hudvis],0
+  jle @f
+  cmp dword ptr [ttl],0
+  jle @f
+  cmp dword ptr [pausedF],0
+  jne @f
+  mov dword ptr [clipY],1
+@@:
+  mov ecx,[curw]
+  cmp ecx,[autow]
+  jl clipNeedX
+  cmp dword ptr [clipY],0
+  je clipDone
+  mov ecx,[autow]
+clipNeedX:
+  cvtsi2ss xmm0,ecx
+  cvtsi2ss xmm1,dword ptr [autow]
+  divss xmm0,xmm1
+  movss [clipf],xmm0
+  movups xmm2,[rax+8]
+  movups [cliprect],xmm2
+  mov rcx,r13
+  mov edx,18
+  call MinaTheHollower.exe+131480
+  mov qword ptr [rax],7
+  movups xmm2,[cliprect]
+  movups [rax+8],xmm2
+  movss xmm0,[rax+10]
+  movaps xmm3,xmm0
+  mulss xmm3,[clipf]
+  movss [rax+10],xmm3
+  subss xmm0,xmm3
+  mulss xmm0,[hudHalf]
+  addss xmm0,[rax+8]
+  movss [rax+8],xmm0
+  cmp dword ptr [clipY],0
+  je clipDone
+  mov ecx,#144
+  sub ecx,[stripPx]
+  cvtsi2ss xmm0,ecx
+  mov ecx,#144
+  cvtsi2ss xmm1,ecx
+  divss xmm0,xmm1
+  mulss xmm0,[rax+14]
+  movss [rax+14],xmm0
+clipDone:
+  jmp clipRet
+
+minaChk:
+  jmp chkCode
+  db 90 90 90 90 90 90
+chkRet:
+
+minaMk:
+  jmp mkCode
+  db 90 90 90 90 90 90
+mkRet:
+
+minaScl:
+  jmp sclCode
+  db 90 90 90
+sclRet:
+
+minaCam:
+  jmp camCode
+minaCam+46:
+camRet:
+
+minaClamp:
+  jmp clampCode
+  db 90
+clampRet:
+
+minaClip:
+  jmp clipCode
+  db 90 90 90 90
+minaClip+34:
+clipRet:
+
+minaHb:
+  jmp hbCode
+  db 90 90
+hbRet:
+
+"MinaTheHollower.exe"+1694F:
+  jmp ws0
+  db 90
+wsr0:
+
+"MinaTheHollower.exe"+1738F:
+  jmp ws1
+  db 90
+wsr1:
+
+"MinaTheHollower.exe"+17DCF:
+  jmp ws2
+  db 90
+wsr2:
+
+"MinaTheHollower.exe"+95F3D3:
+  jmp ws3
+  db 90
+wsr3:
+
+"MinaTheHollower.exe"+9671F1:
+  jmp ws4
+  db 90
+wsr4:
+
+"MinaTheHollower.exe"+A41B14:
+  jmp ws5
+  db 90
+wsr5:
+
+"MinaTheHollower.exe"+A41CE6:
+  jmp ws6
+  db 90
+wsr6:
+
+"MinaTheHollower.exe"+B24381:
+  jmp ws7
+  db 90
+wsr7:
+
+minaHud:
+  jmp hudCode
+  db 90 90 90 90 90 90 90 90 90 90
+hudRet:
+
+// native HUD layout: HUD builders use the wide width instead of 256 (player HUD only)
+"MinaTheHollower.exe"+583E20:
+  jmp nbEnt0
+  db 90
+nbRet0:
+"MinaTheHollower.exe"+584910:
+  jmp nbEnt1
+  db 90 90
+nbRet1:
+"MinaTheHollower.exe"+584FB0:
+  jmp nbEnt2
+  db 90 90
+nbRet2:
+"MinaTheHollower.exe"+5854E0:
+  jmp nbEnt3
+  db 90 90 90 90 90 90
+nbRet3:
+"MinaTheHollower.exe"+A031E0:
+  jmp nbEnt4
+  db 90 90
+nbRet4:
+"MinaTheHollower.exe"+9FA490:
+  jmp nbEnt5
+  db 90 90
+nbRet5:
+"MinaTheHollower.exe"+583ECC:
+  mulss xmm9,[hudWf]
+"MinaTheHollower.exe"+584963:
+  mulss xmm10,[hudWf]
+"MinaTheHollower.exe"+585063:
+  mulss xmm8,[hudWf]
+"MinaTheHollower.exe"+58553C:
+  mulss xmm10,[hudWf]
+"MinaTheHollower.exe"+A03209:
+  mulss xmm0,[hudWf]
+"MinaTheHollower.exe"+9FA8D7:
+  mulss xmm10,[hudWf]
+
+[DISABLE]
+"MinaTheHollower.exe"+583E20:
+  db 48 8B C4 55 41 54
+"MinaTheHollower.exe"+584910:
+  db 48 8B C4 48 89 58 08
+"MinaTheHollower.exe"+584FB0:
+  db 48 8B C4 48 89 58 08
+"MinaTheHollower.exe"+5854E0:
+  db 48 8B C4 53 48 81 EC 90 00 00 00
+"MinaTheHollower.exe"+A031E0:
+  db 48 8B C4 48 89 58 18
+"MinaTheHollower.exe"+9FA490:
+  db 48 8B C4 48 89 50 10
+"MinaTheHollower.exe"+583ECC:
+  db F3 44 0F 59 0D 0F C9 A0 00
+"MinaTheHollower.exe"+584963:
+  db F3 44 0F 59 15 78 BE A0 00
+"MinaTheHollower.exe"+585063:
+  db F3 44 0F 59 05 78 B7 A0 00
+"MinaTheHollower.exe"+58553C:
+  db F3 44 0F 59 15 9F B2 A0 00
+"MinaTheHollower.exe"+A03209:
+  db F3 0F 59 05 D3 D5 58 00
+"MinaTheHollower.exe"+9FA8D7:
+  db F3 44 0F 59 15 04 5F 59 00
+minaChk:
+  db 8B C2 8D 0C D2 C1 E0 08 C1 E1 04
+minaMk:
+  db 8B FA 8D 34 D2 C1 E7 08 C1 E6 04
+minaScl:
+  db F3 0F 59 0D E0 90 56 00
+minaCam:
+  db 72 16 F6 00 01
+minaClamp:
+  db 8B 05 ED 98 6B 00
+minaHb:
+  db 48 89 46 58 45 33 C0
+"MinaTheHollower.exe"+1694F:
+  db 8B 05 B7 3A 00 01
+"MinaTheHollower.exe"+1738F:
+  db 8B 05 77 30 00 01
+"MinaTheHollower.exe"+17DCF:
+  db 8B 05 37 26 00 01
+"MinaTheHollower.exe"+95F3D3:
+  db 8B 05 33 B0 6B 00
+"MinaTheHollower.exe"+9671F1:
+  db 8B 05 15 32 6B 00
+"MinaTheHollower.exe"+A41B14:
+  db 8B 05 F2 88 5D 00
+"MinaTheHollower.exe"+A41CE6:
+  db 8B 0D 20 87 5D 00
+"MinaTheHollower.exe"+B24381:
+  db 8B 05 85 60 4F 00
+minaClip:
+  db 48 C7 00 09 00 00 00 EB 2B
+minaHud:
+  db 48 8B 0C DE 48 8D 54 24 30 48 8B 01 FF 50 08
+"MinaTheHollower.exe"+101A40C:
+  dd #256
+unregistersymbol(basew)
+unregistersymbol(automode)
+unregistersymbol(ttl)
+unregistersymbol(curw)
+unregistersymbol(roomw)
+unregistersymbol(autow)
+unregistersymbol(targetw)
+unregistersymbol(fadestep)
+unregistersymbol(accw)
+unregistersymbol(dbgHalfX)
+unregistersymbol(dbgHalfY)
+unregistersymbol(dbgFlags)
+unregistersymbol(dbgCam)
+unregistersymbol(minaChk)
+unregistersymbol(minaMk)
+unregistersymbol(minaScl)
+unregistersymbol(minaCam)
+unregistersymbol(hudmode)
+unregistersymbol(hudthr)
+unregistersymbol(minaHud)
+unregistersymbol(hudw)
+unregistersymbol(hudlive)
+unregistersymbol(hudstep)
+unregistersymbol(hudy)
+unregistersymbol(clipon)
+unregistersymbol(hudfac)
+unregistersymbol(hudwl)
+unregistersymbol(fitroom)
+unregistersymbol(hudvis)
+unregistersymbol(dlgH)
+unregistersymbol(dlgHdbg)
+unregistersymbol(dlgN)
+unregistersymbol(dlgNdbg)
+unregistersymbol(dlgon)
+unregistersymbol(dlgThr)
+unregistersymbol(dlgvis)
+unregistersymbol(dlgO)
+unregistersymbol(dlgOdbg)
+unregistersymbol(dlgCnt)
+unregistersymbol(dlgsnap)
+unregistersymbol(hA)
+unregistersymbol(hB)
+unregistersymbol(hC)
+unregistersymbol(hD)
+unregistersymbol(hAdbg)
+unregistersymbol(hBdbg)
+unregistersymbol(hCdbg)
+unregistersymbol(hDdbg)
+unregistersymbol(binB)
+unregistersymbol(binC)
+unregistersymbol(pauseon)
+unregistersymbol(pauseCnt)
+unregistersymbol(hudroot)
+unregistersymbol(hudlvl)
+unregistersymbol(descN)
+unregistersymbol(descNdbg)
+unregistersymbol(nativehud)
+unregistersymbol(hudWf)
+unregistersymbol(hudPx)
+unregistersymbol(hudWide)
+unregistersymbol(hudScl)
+unregistersymbol(nhN)
+unregistersymbol(nhNdbg)
+unregistersymbol(stripwide)
+unregistersymbol(stripclip)
+unregistersymbol(stripPx)
+unregistersymbol(clipY)
+unregistersymbol(pausedF)
+unregistersymbol(uiwide)
+unregistersymbol(uiwdbg)
+unregistersymbol(bmAllDbg)
+unregistersymbol(bmHudDbg)
+unregistersymbol(hudmatchdbg)
+unregistersymbol(hbseendbg)
+unregistersymbol(hbneed)
+unregistersymbol(hbY)
+unregistersymbol(hbLow)
+unregistersymbol(hbTop)
+unregistersymbol(hbFull)
+unregistersymbol(minaHb)
+unregistersymbol(minaClamp)
+unregistersymbol(minaClip)
+unregistersymbol(fadeevery)
+dealloc(minaCave)
+</AssemblerScript>
+      <Hotkeys>
+        <Hotkey>
+          <Action>Toggle Activation</Action>
+          <Keys>
+            <Key>119</Key>
+          </Keys>
+          <ID>0</ID>
+        </Hotkey>
+      </Hotkeys>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>12</ID>
+          <Description>"HUD: 1 = anchor to screen edges, 0 = centred 16:9 [F7 = 1, Shift+F7 = 0]"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>hudmode</Address>
+          <Hotkeys>
+            <Hotkey>
+              <Action>Set Value</Action>
+              <Keys>
+                <Key>118</Key>
+              </Keys>
+              <Value>1</Value>
+              <ID>0</ID>
+            </Hotkey>
+            <Hotkey>
+              <Action>Set Value</Action>
+              <Keys>
+                <Key>16</Key>
+                <Key>118</Key>
+              </Keys>
+              <Value>0</Value>
+              <ID>1</ID>
+            </Hotkey>
+          </Hotkeys>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>13</ID>
+          <Description>"HUD split distance from centre (game units, 0.1 = 1 px)"</Description>
+          <VariableType>Float</VariableType>
+          <Address>hudthr</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>14</ID>
+          <Description>"HUD slide speed, px per frame (0 = instant)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>hudstep</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>15</ID>
+          <Description>"HUD offset in use (debug)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>hudw</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>16</ID>
+          <Description>"HUD band: only pieces lower than this Y move out (game units, screen bottom = -7.2)"</Description>
+          <VariableType>Float</VariableType>
+          <Address>hudy</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>17</ID>
+          <Description>"Bar slide: move one step every N frames (2 = same speed as old step 1)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>fadeevery</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>18</ID>
+          <Description>"Clip world to the bars (1 = on, 0 = off to compare)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>clipon</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>19</ID>
+          <Description>"DEBUG health bar Y (HUD tracking)"</Description>
+          <VariableType>Float</VariableType>
+          <Address>hbY</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>20</ID>
+          <Description>"DEBUG HUD out-wide amount (0..1)"</Description>
+          <VariableType>Float</VariableType>
+          <Address>hudfac</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>21</ID>
+          <Description>"DEBUG health bar drawn this frame (1/0)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>hbseendbg</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>22</ID>
+          <Description>"Only move HUD out while health bar is drawn (1 = on, 0 = off)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>hbneed</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>23</ID>
+          <Description>"Which pieces move: 3 = HUD family tree, 2 = HUD draw group, 1 = strict HUD parent, 0 = everything in the band"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>hudwl</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>24</ID>
+          <Description>"DEBUG HUD pieces found per frame"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>hudmatchdbg</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>25</ID>
+          <Description>"DEBUG UI draw groups in use (bitmask)"</Description>
+          <ShowAsHex>1</ShowAsHex>
+          <VariableType>4 Bytes</VariableType>
+          <Address>bmAllDbg</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>26</ID>
+          <Description>"DEBUG draw groups holding HUD pieces (bitmask)"</Description>
+          <ShowAsHex>1</ShowAsHex>
+          <VariableType>4 Bytes</VariableType>
+          <Address>bmHudDbg</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>27</ID>
+          <Description>"Rooms between 16:9 and screen width: 1 = show whole room while the HUD is up, 0 = always 16:9"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>fitroom</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>28</ID>
+          <Description>"DEBUG HUD-up countdown (0 = treated as cutscene)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>hudvis</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>29</ID>
+          <Description>"Wide dialogue/UI layout while HUD is up: 1 = on, 0 = off"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>uiwide</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>30</ID>
+          <Description>"DEBUG UI layout width the game sees"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>uiwdbg</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>31</ID>
+          <Description>"Centre HUD while a dialogue box is open (1 = on, 0 = off)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>dlgon</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>32</ID>
+          <Description>"Dialogue detect: box height threshold (game units)"</Description>
+          <VariableType>Float</VariableType>
+          <Address>dlgThr</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>33</ID>
+          <Description>"DEBUG tallest low box this frame"</Description>
+          <VariableType>Float</VariableType>
+          <Address>dlgHdbg</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>34</ID>
+          <Description>"DEBUG low boxes this frame"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>dlgNdbg</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>35</ID>
+          <Description>"DEBUG dialogue hold countdown"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>dlgvis</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>36</ID>
+          <Description>"Dialogue detect: non-HUD pieces in the bottom band above this count"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>dlgCnt</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>37</ID>
+          <Description>"DEBUG non-HUD pieces in the bottom band"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>dlgOdbg</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>38</ID>
+          <Description>"HUD jumps to centre instantly for dialogue (1) or slides (0)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>dlgsnap</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>39</ID>
+          <Description>"Centre HUD on pause (1 = on, 0 = off)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>pauseon</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>40</ID>
+          <Description>"Pause detect: HUD piece count below this = paused"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>pauseCnt</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>41</ID>
+          <Description>"DEBUG other UI pieces: above band (Y above -4)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>hAdbg</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>42</ID>
+          <Description>"DEBUG other UI pieces: Y -4 to -6"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>hBdbg</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>43</ID>
+          <Description>"DEBUG other UI pieces: Y -6 to -7.2"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>hCdbg</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>44</ID>
+          <Description>"DEBUG other UI pieces: below screen (Y under -7.2)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>hDdbg</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>45</ID>
+          <Description>"HUD family: how many levels up from the health bar counts as HUD (0, 1, 2...)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>hudlvl</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>46</ID>
+          <Description>"DEBUG pieces in the HUD family this frame"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>descNdbg</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>47</ID>
+          <Description>"Native HUD layout at the wide width (1 = on, 0 = off; applies when the HUD is next built, e.g. load a save)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>nativehud</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>48</ID>
+          <Description>"Stretch the black HUD strip to full width (1 = on, 0 = off)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>stripwide</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>49</ID>
+          <Description>"DEBUG HUD boxes stretched this frame"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>nhNdbg</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>50</ID>
+          <Description>"Black HUD strip across the full width: stop drawing the world below the HUD line (1 = on, 0 = off)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>stripclip</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>51</ID>
+          <Description>"HUD strip height in game pixels (try 14 to 18)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>stripPx</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>52</ID>
+          <Description>"DEBUG paused (1/0)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>pausedF</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1</ID>
+          <Description>"Wide width: 0 = auto from screen, or force e.g. 344 / 512"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>basew</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>10</ID>
+          <Description>"Auto-detected wide width (debug)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>autow</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>11</ID>
+          <Description>"Bar slide step in px (rounded up to even, 0 = instant snap)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>fadestep</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>2</ID>
+          <Description>"Auto 16:9 in cinematics (1 = on, 0 = off)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>automode</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>3</ID>
+          <Description>"Gameplay-camera countdown (debug)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>ttl</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>4</ID>
+          <Description>"Width in use right now (debug)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>curw</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>9</ID>
+          <Description>"Current room width in pixels (debug)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>roomw</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>5</ID>
+          <Description>"DEBUG room half-width"</Description>
+          <VariableType>Float</VariableType>
+          <Address>dbgHalfX</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>6</ID>
+          <Description>"DEBUG room half-height"</Description>
+          <VariableType>Float</VariableType>
+          <Address>dbgHalfY</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>7</ID>
+          <Description>"DEBUG camera flags"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>dbgFlags</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>8</ID>
+          <Description>"DEBUG camera object"</Description>
+          <ShowAsHex>1</ShowAsHex>
+          <VariableType>8 Bytes</VariableType>
+          <Address>dbgCam</Address>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+  </CheatEntries>
+</CheatTable>
