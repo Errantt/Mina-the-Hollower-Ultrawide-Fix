@@ -16,11 +16,13 @@ There's also an optional spanned HUD that pushes the HUD out to the screen edges
 
 ## Install
 
-1. Download [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases) (x64). Rename its DLL to `dxgi.dll` and put it next to `MinaTheHollower.exe`.
+1. Download [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases) (x64). Rename its DLL to `winmm.dll` and put it next to `MinaTheHollower.exe`. (`version.dll` works too. Don't use `dxgi.dll`: ReShade needs that name.)
 2. Download this fix from the Releases page. Put `MinaUltrawideFix.asi` and `MinaUltrawideFix.ini` in the same folder.
 3. Start the game.
 
 To remove it, delete those three files.
+
+ReShade works alongside it. Install ReShade as usual (DirectX 12, which gives you its own `dxgi.dll`), and the two don't clash.
 
 If something isn't working, check `MinaUltrawideFix.log` in the game folder. It says whether the fix was installed, and if not, why not. If the fix can't find what it needs, it leaves the game alone rather than guessing.
 
