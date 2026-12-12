@@ -44,6 +44,16 @@ Editable in `MinaUltrawideFix.ini`. Each option is explained in within the .ini.
 
 I built and tested this on the GOG version. It finds the game code by pattern, not by fixed addresses, so the Steam version should work too, but I haven't tested it there yet. If it doesn't, the log will say so. Please open an issue with the log attached.
 
+## Steam Deck / Linux
+
+The Steam Deck's screen is 16:10, which is taller than 16:9, not wider, so this fix doesn't change anything there. It's for wider screens.
+
+If you're running the game through Proton on a wider display, add this to the game's launch options in Steam so the fix gets loaded:
+
+```
+WINEDLLOVERRIDES="version=n,b" %command%
+```
+
 ## Known issues
 
 - A room-to-room scroll can briefly show a gap in the HUD bar.
