@@ -24,8 +24,6 @@ There's also an optional spanned HUD that pushes the HUD out to the screen edges
 
 To remove it, delete those two files. No ASI Loader is needed. The fix loads itself.
 
-ReShade works alongside it. Install ReShade as usual (DirectX 12, which gives you its own `dxgi.dll`), and the two don't clash.
-
 If something isn't working, check `MinaUltrawideFix.log` in the game folder. It says whether the fix was installed, and if not, why not. If the fix can't find what it needs, it leaves the game alone rather than guessing.
 
 ## Settings
@@ -42,11 +40,11 @@ Editable in `MinaUltrawideFix.ini`. Each option is explained in within the .ini.
 
 ## Game versions
 
-I built and tested this on the GOG version. It finds the game code by pattern, not by fixed addresses, so the Steam version should work too, but I haven't tested it there yet. If it doesn't, the log will say so. Please open an issue with the log attached.
+I built and tested this on the GOG version. It finds the game code by pattern, not by fixed addresses, so the Steam version should work too and has been tested but less extensively. If it doesn't, the log will say so. Please open an issue with the log attached.
 
 ## Steam Deck / Linux
 
-The Steam Deck's screen is 16:10, which is taller than 16:9, not wider, so this fix doesn't change anything there. It's for wider screens.
+The Steam Deck's screen is 16:10, which is taller than 16:9, not wider, so this fix doesn't change anything there. It's for wider screens. I might have something coming for this in an update as I'm targeting 4:3 support eventually and the work should carry over. 
 
 If you're running the game through Proton on a wider display, add this to the game's launch options in Steam so the fix gets loaded:
 
@@ -63,7 +61,7 @@ WINEDLLOVERRIDES="version=n,b" %command%
 
 If something looks wrong, please [open an issue](https://github.com/Errantt/Mina-the-Hollower-Ultrawide-Fix/issues) and attach:
 
-- A screenshot showing the problem.
+- A screenshot or short video clip showing the problem.
 - Your save file, ideally from close to where it happens. Saves are in `%APPDATA%\Yacht Club Games\Mina the Hollower\` (paste that into the File Explorer address bar). Zip up the folder's contents and attach the zip.
 - `MinaUltrawideFix.log` and `MinaUltrawideFix.ini` from the game folder.
 - Your resolution, and whether you're on Steam or GOG.
