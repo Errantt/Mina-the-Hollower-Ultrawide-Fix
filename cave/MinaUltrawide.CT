@@ -3,7 +3,7 @@
   <CheatEntries>
     <CheatEntry>
       <ID>0</ID>
-      <Description>"Mina Hor+ v39 ALWAYS-WIDE (all-in-one) [F8 toggles]"</Description>
+      <Description>"Mina Ultrawide Fix v1.1 (release source) [F8 toggles]"</Description>
       <VariableType>Auto Assembler Script</VariableType>
       <AssemblerScript>{ Mina the Hollower - Hor+ prototype v19 (menus laid out 16:9, HUD follows the real HUD, always renders full width, world clipped to the bars, even-pixel bar slide, bottom-band only, HUD anchoring, recentres on pause, wide HUD strip) (GOG build 59723275829413105)
   - Render size = width*scale x 144*scale
@@ -23,6 +23,106 @@ aobscanmodule(minaClamp,MinaTheHollower.exe,8B 05 ED 98 6B 00 0F 57)
 aobscanmodule(minaClip,MinaTheHollower.exe,48 C7 00 09 00 00 00 EB 2B)
 alloc(minaCave,$8000,minaChk)
 label(clipCode)
+label(gPause)
+registersymbol(gPause)
+label(gPzDone)
+label(dbgBr)
+registersymbol(dbgBr)
+label(dbgRm)
+registersymbol(dbgRm)
+label(dbgTgt)
+registersymbol(dbgTgt)
+label(dbgLow)
+registersymbol(dbgLow)
+label(dbgAh)
+registersymbol(dbgAh)
+label(chkCnt)
+registersymbol(chkCnt)
+label(yAll)
+label(hudYgo)
+registersymbol(yAll)
+label(hpCall)
+label(cineInt)
+registersymbol(cineInt)
+label(cineFull)
+registersymbol(cineFull)
+label(cineNow)
+registersymbol(cineNow)
+label(cineAll)
+registersymbol(cineAll)
+label(cnA)
+label(cineH)
+registersymbol(cineH)
+label(hudDown)
+registersymbol(hudDown)
+label(clipBot)
+registersymbol(clipBot)
+label(hudTallW)
+label(cWorld)
+registersymbol(cWorld)
+label(yAllow)
+label(gStatic)
+registersymbol(gStatic)
+label(partT)
+label(partR)
+label(partG)
+label(partD)
+label(partC)
+label(tgtH)
+label(rdH)
+label(glbH)
+label(clH)
+label(clipCurH)
+label(clipAutoH)
+label(vOn)
+label(camYSkip)
+label(autoh)
+label(curh)
+label(roomh)
+label(acch)
+label(baseh)
+label(autohF)
+label(vcenter)
+label(hHave)
+label(hSet)
+label(hGrow)
+label(hDone)
+label(hDone2)
+label(camYCode)
+label(camYRet)
+label(clampHCode)
+label(clampHRet)
+label(clipNeed)
+label(clipYok)
+label(hs0)
+label(hs1)
+label(hs2)
+label(hs3)
+label(hs4)
+label(hs5)
+label(hs6)
+label(hs7)
+label(hs8)
+label(hsr0)
+label(hsr1)
+label(hsr2)
+label(hsr3)
+label(hsr4)
+label(hsr5)
+label(hsr6)
+label(hsr7)
+label(hsr8)
+registersymbol(partT)
+registersymbol(partR)
+registersymbol(partG)
+registersymbol(partD)
+registersymbol(partC)
+registersymbol(vOn)
+registersymbol(baseh)
+registersymbol(autoh)
+registersymbol(curh)
+registersymbol(roomh)
+registersymbol(vcenter)
 label(facDone)
 label(hudfac)
 label(hudvis)
@@ -292,6 +392,80 @@ registersymbol(minaScl)
 registersymbol(minaCam)
 
 minaCave:
+gPause:
+  dd 1
+dbgBr:
+  dd 0
+dbgRm:
+  dd 0
+dbgTgt:
+  dd 0
+dbgLow:
+  dd 0
+dbgAh:
+  dd 0
+chkCnt:
+  dd 0
+yAll:
+  dd 1
+cineFull:
+  dd 0
+cineInt:
+  dd 0
+cineNow:
+  dd 0
+cineAll:
+  dd 0
+cineH:
+  dd 0
+hudDown:
+  dd 1
+clipBot:
+  dd 1
+cWorld:
+  dd 1
+yAllow:
+  dd 1
+vOn:
+  dd 0
+gStatic:
+  dd 0
+partT:
+  dd 1
+partR:
+  dd 1
+partG:
+  dd 1
+partD:
+  dd 1
+partC:
+  dd 1
+tgtH:
+  dd #144
+rdH:
+  dd #144
+glbH:
+  dd #144
+clH:
+  dd #144
+clipCurH:
+  dd #144
+clipAutoH:
+  dd #144
+baseh:
+  dd 0
+autoh:
+  dd #144
+curh:
+  dd #144
+roomh:
+  dd #144
+acch:
+  dd 0
+autohF:
+  dd (float)144
+vcenter:
+  dd 1
 basew:
   dd 0
 automode:
@@ -470,6 +644,34 @@ dbgCam:
   dq 0
 
 chkCode:
+  inc dword ptr [chkCnt]
+  push rax
+  push rdx
+  mov eax,#144
+  cmp dword ptr [vOn],0
+  je hHave
+  cmp dword ptr [cineFull],0
+  je @f
+  cmp dword ptr [cineNow],0
+  jne hHave
+@@:
+  mov eax,[baseh]
+  test eax,eax
+  jnz hHave
+  mov eax,[rcx+1C]
+  push rcx
+  mov ecx,edx
+  xor edx,edx
+  div ecx
+  pop rcx
+  and eax,FFFFFFFE
+  cmp eax,#144
+  jge hHave
+  mov eax,#144
+hHave:
+  mov [autoh],eax
+  pop rdx
+  pop rax
   mov eax,[basew]
   test eax,eax
   jnz haveBase
@@ -499,6 +701,12 @@ haveBase:
   mov [roomw],ecx
 clrAcc:
   mov dword ptr [accw],0
+  mov ecx,[acch]
+  test ecx,ecx
+  jz @f
+  mov [roomh],ecx
+@@:
+  mov dword ptr [acch],0
 chkNoReset:
   cmp eax,[roomw]
   jle setTarget
@@ -543,6 +751,117 @@ fadeSnap:
   mov eax,[targetw]
 fadeDone:
   mov [curw],eax
+  push rax
+  push rcx
+  mov eax,[roomh]
+  mov [dbgRm],eax
+  mov dword ptr [dbgBr],1
+  mov eax,[autoh]
+  cmp dword ptr [automode],0
+  je hSet
+  mov dword ptr [cineNow],0
+  mov dword ptr [dbgBr],3
+  cmp eax,[roomh]
+  jle hSet
+  mov dword ptr [dbgBr],4
+  mov eax,#144
+  cmp dword ptr [fitroom],0
+  je hSet
+  cmp dword ptr [hudvis],0
+  jle hSet
+  mov eax,[roomh]
+  and eax,FFFFFFFE
+  cmp eax,#144
+  jge hSet
+  mov eax,#144
+hSet:
+  mov [dbgTgt],eax
+  cmp eax,[autoh]
+  jge @f
+  inc dword ptr [dbgLow]
+@@:
+  mov ecx,[autoh]
+  cmp ecx,#144
+  jg @f
+  inc dword ptr [dbgAh]
+@@:
+  mov ecx,[curh]
+  cmp dword ptr [fadestep],0
+  jne @f
+  mov ecx,eax
+@@:
+  cmp ecx,eax
+  je hDone2
+  jl hGrow
+  sub ecx,2
+  cmp ecx,eax
+  jge hDone2
+  mov ecx,eax
+  jmp hDone2
+hGrow:
+  add ecx,2
+  cmp ecx,eax
+  jle hDone2
+  mov ecx,eax
+hDone2:
+  mov [curh],ecx
+  mov eax,#144
+  cmp dword ptr [partT],0
+  je @f
+  mov eax,[autoh]
+@@:
+  mov [tgtH],eax
+  mov eax,#144
+  cmp dword ptr [partR],0
+  je @f
+  mov eax,[autoh]
+@@:
+  mov [rdH],eax
+  mov eax,#144
+  cmp dword ptr [partG],0
+  je @f
+  mov eax,[curh]
+  cmp dword ptr [gStatic],0
+  je @f
+  mov eax,[autoh]
+@@:
+  mov [glbH],eax
+  cmp dword ptr [gPause],0
+  je gPzDone
+  cmp dword ptr [pausedF],0
+  je gPzDone
+  mov dword ptr [glbH],#144
+gPzDone:
+  mov eax,#144
+  cmp dword ptr [partG],0
+  je @f
+  mov eax,[curh]
+@@:
+  mov [clH],eax
+  mov eax,#144
+  cmp dword ptr [partC],0
+  je @f
+  mov eax,[curh]
+@@:
+  mov [clipCurH],eax
+  mov eax,#144
+  cmp dword ptr [partC],0
+  je @f
+  mov eax,[autoh]
+@@:
+  mov [clipAutoH],eax
+  mov eax,[glbH]
+  mov ["MinaTheHollower.exe"+101A400],eax
+  mov eax,#144
+  cmp dword ptr [partD],0
+  je @f
+  mov eax,[autoh]
+@@:
+  cvtsi2ss xmm0,eax
+  movss [autohF],xmm0
+hDone:
+  pop rcx
+  pop rax
   push rax
   push rcx
   mov ecx,[autow]
@@ -743,8 +1062,8 @@ uiwNo:
   mov ["MinaTheHollower.exe"+101A40C],eax
   mov eax,[autow]
   imul eax,edx
-  lea ecx,[rdx+rdx*8]
-  shl ecx,4
+  mov ecx,[tgtH]
+  imul ecx,edx
   jmp chkRet
 
 minaCaveStubs:
@@ -870,8 +1189,8 @@ nbSet5:
 mkCode:
   mov edi,[autow]
   imul edi,edx
-  lea esi,[rdx+rdx*8]
-  shl esi,4
+  mov esi,[tgtH]
+  imul esi,edx
   jmp mkRet
 
 sclCode:
@@ -1075,18 +1394,61 @@ wlNot3:
   test [bmHudLast],r9d
   jz hudPlain
 hudOwnOk:
-  mov eax,[hudw]
-  test eax,eax
-  jle hudPlain
   mov r8,[rcx+8]
   test r8,r8
   jz hudPlain
+  xorps xmm5,xmm5
+  cmp dword ptr [hudDown],0
+  je @f
+  cmp dword ptr [pausedF],0
+  jne @f
+  cmp dword ptr [ttl],0
+  jle @f
+  cmp dword ptr [yAll],0
+  jne hudYgo
+  movss xmm4,[r8+34]
+  comiss xmm4,[hudy]
+  jae @f
+hudYgo:
+  mov eax,[glbH]
+  sub eax,#144
+  jle @f
+  cvtsi2ss xmm5,eax
+  mulss xmm5,[hudHalf]
+  mulss xmm5,["MinaTheHollower.exe"+101A3FC]
+@@:
+  mov eax,[hudw]
+  test eax,eax
+  jg hudTallW
+  xorps xmm4,xmm4
+  comiss xmm5,xmm4
+  jbe hudPlain
+  sub rsp,40
+  mov eax,[r8+34]
+  mov [rsp+34],eax
+  mov [rsp+38],r8
+  movss xmm0,[r8+34]
+  subss xmm0,xmm5
+  movss [r8+34],xmm0
+  mov rax,[rcx]
+  call qword ptr [rax+8]
+  mov r8,[rsp+38]
+  mov eax,[rsp+34]
+  mov [r8+34],eax
+  add rsp,40
+  jmp hudRet
+hudTallW:
   sub rsp,40
   movups xmm0,[r8]
   movups [rsp+20],xmm0
   mov eax,[r8+30]
   mov [rsp+30],eax
+  mov eax,[r8+34]
+  mov [rsp+34],eax
   mov [rsp+38],r8
+  movss xmm0,[r8+34]
+  subss xmm0,xmm5
+  movss [r8+34],xmm0
   mov eax,[hudw]
   cvtsi2ss xmm1,eax
   mulss xmm1,[hudHalf]
@@ -1134,9 +1496,46 @@ hudCall:
   movups [r8],xmm0
   mov eax,[rsp+30]
   mov [r8+30],eax
+  mov eax,[rsp+34]
+  mov [r8+34],eax
   add rsp,40
   jmp hudRet
 hudPlain:
+  cmp dword ptr [yAll],0
+  je hpCall
+  cmp dword ptr [hudDown],0
+  je hpCall
+  cmp dword ptr [pausedF],0
+  jne hpCall
+  cmp dword ptr [ttl],0
+  jle hpCall
+  mov rax,"MinaTheHollower.exe"+5257100
+  cmp r14,rax
+  jne hpCall
+  mov r8,[rcx+8]
+  test r8,r8
+  jz hpCall
+  mov eax,[glbH]
+  sub eax,#144
+  jle hpCall
+  cvtsi2ss xmm5,eax
+  mulss xmm5,[hudHalf]
+  mulss xmm5,["MinaTheHollower.exe"+101A3FC]
+  sub rsp,40
+  mov eax,[r8+34]
+  mov [rsp+34],eax
+  mov [rsp+38],r8
+  movss xmm0,[r8+34]
+  subss xmm0,xmm5
+  movss [r8+34],xmm0
+  mov rax,[rcx]
+  call qword ptr [rax+8]
+  mov r8,[rsp+38]
+  mov eax,[rsp+34]
+  mov [r8+34],eax
+  add rsp,40
+  jmp hudRet
+hpCall:
   mov rax,[rcx]
   call qword ptr [rax+8]
   jmp hudRet
@@ -1178,9 +1577,76 @@ ws7:
   mov eax,[autow]
   jmp wsr7
 
+hs0:
+  mov eax,[rdH]
+  jmp hsr0
+hs1:
+  mov eax,[rdH]
+  jmp hsr1
+hs2:
+  mov eax,[rdH]
+  jmp hsr2
+hs3:
+  mov eax,[rdH]
+  jmp hsr3
+hs4:
+  mov eax,[rdH]
+  jmp hsr4
+hs5:
+  mov eax,[rdH]
+  jmp hsr5
+hs6:
+  mov eax,[rdH]
+  jmp hsr6
+hs7:
+  mov ecx,[rdH]
+  jmp hsr7
+hs8:
+  mov eax,[rdH]
+  jmp hsr8
+clampHCode:
+  mov eax,[curh]
+  jmp clampHRet
+
+camYCode:
+  movss xmm1,[rdi+4]
+  subss xmm1,[rsp+44]
+  xorps xmm2,xmm2
+  subss xmm2,xmm1
+  maxss xmm1,xmm2
+  comiss xmm1,xmm6
+  ja camYSkip
+  movaps xmm1,xmm6
+  addss xmm1,xmm6
+  divss xmm1,["MinaTheHollower.exe"+101A3FC]
+  push rcx
+  cvtss2si ecx,xmm1
+  and ecx,FFFFFFFE
+  cmp ecx,[acch]
+  jle @f
+  mov [acch],ecx
+@@:
+  cmp ecx,[roomh]
+  jle @f
+  mov [roomh],ecx
+@@:
+  pop rcx
+camYSkip:
+  comiss xmm6,xmm8
+  jae @f
+  cmp dword ptr [vcenter],0
+  je @f
+  cmp dword ptr [vOn],0
+  je @f
+  movss xmm0,[rsp+44]
+@@:
+  movaps xmm8,[rsp+80]
+  jmp camYRet
+
 clampCode:
   mov eax,[curw]
   jmp clampRet
+
 
 clipCode:
   mov qword ptr [rax],9
@@ -1191,8 +1657,28 @@ clipCode:
   jz clipDone
   mov rdx,"MinaTheHollower.exe"+108BAB0
   cmp rcx,rdx
+  jne @f
+  cmp dword ptr [cineNow],0
   je clipDone
+  cmp dword ptr [cineAll],0
+  je clipDone
+@@:
+  mov dword ptr [yAllow],1
+  cmp dword ptr [cineNow],0
+  je cnA
+  cmp dword ptr [cineAll],0
+  jne @f
+cnA:
+  cmp dword ptr [cWorld],0
+  je @f
+  mov rdx,"MinaTheHollower.exe"+108BC50
+  cmp rcx,rdx
+  je @f
+  mov dword ptr [yAllow],0
+@@:
   mov dword ptr [clipY],0
+  cmp dword ptr [cineNow],0
+  jne @f
   cmp dword ptr [stripclip],0
   je @f
   cmp dword ptr [hudvis],0
@@ -1205,9 +1691,19 @@ clipCode:
 @@:
   mov ecx,[curw]
   cmp ecx,[autow]
-  jl clipNeedX
+  jl clipNeed
+  cmp dword ptr [yAllow],0
+  je @f
+  mov ecx,[clipCurH]
+  cmp ecx,[clipAutoH]
+  jl clipNeed
+@@:
   cmp dword ptr [clipY],0
   je clipDone
+clipNeed:
+  mov ecx,[curw]
+  cmp ecx,[autow]
+  jle clipNeedX
   mov ecx,[autow]
 clipNeedX:
   cvtsi2ss xmm0,ecx
@@ -1230,13 +1726,51 @@ clipNeedX:
   mulss xmm0,[hudHalf]
   addss xmm0,[rax+8]
   movss [rax+8],xmm0
+  xorps xmm0,xmm0
+  comiss xmm0,[rax+14]
+  jae clipDone
+  mov ecx,[clipCurH]
+  cmp dword ptr [yAllow],0
+  jne @f
+  mov ecx,[clipAutoH]
+@@:
+  cmp ecx,[clipAutoH]
+  jle @f
+  mov ecx,[clipAutoH]
+@@:
+  mov edx,[clipAutoH]
+  sub edx,ecx
+  cmp dword ptr [clipBot],0
+  jne @f
+  sar edx,1
+@@:
+  add ecx,edx
   cmp dword ptr [clipY],0
-  je clipDone
-  mov ecx,#144
-  sub ecx,[stripPx]
+  je @f
+  mov r11d,[clipAutoH]
+  cmp dword ptr [hudDown],0
+  jne @f
+  add r11d,#144
+  sar r11d,1
+@@:
+  sub r11d,[stripPx]
+  cmp ecx,r11d
+  jle clipYok
+  mov ecx,r11d
+clipYok:
+@@:
+  sub ecx,edx
+  test ecx,ecx
+  jle clipDone
+  test edx,edx
+  jl clipDone
+  cvtsi2ss xmm1,dword ptr [clipAutoH]
+  cvtsi2ss xmm0,edx
+  divss xmm0,xmm1
+  mulss xmm0,[rax+14]
+  addss xmm0,[rax+C]
+  movss [rax+C],xmm0
   cvtsi2ss xmm0,ecx
-  mov ecx,#144
-  cvtsi2ss xmm1,ecx
   divss xmm0,xmm1
   mulss xmm0,[rax+14]
   movss [rax+14],xmm0
@@ -1319,6 +1853,64 @@ wsr6:
   db 90
 wsr7:
 
+"MinaTheHollower.exe"+16922:
+  jmp hs0
+  db 90
+hsr0:
+
+"MinaTheHollower.exe"+17362:
+  jmp hs1
+  db 90
+hsr1:
+
+"MinaTheHollower.exe"+17DA2:
+  jmp hs2
+  db 90
+hsr2:
+
+"MinaTheHollower.exe"+95F389:
+  jmp hs3
+  db 90
+hsr3:
+
+"MinaTheHollower.exe"+95F3A9:
+  jmp hs4
+  db 90
+hsr4:
+
+"MinaTheHollower.exe"+9671FC:
+  jmp hs5
+  db 90
+hsr5:
+
+"MinaTheHollower.exe"+A41B09:
+  jmp hs6
+  db 90
+hsr6:
+
+"MinaTheHollower.exe"+A41CF1:
+  jmp hs7
+  db 90
+hsr7:
+
+"MinaTheHollower.exe"+B2438C:
+  jmp hs8
+  db 90
+hsr8:
+
+"MinaTheHollower.exe"+960B44:
+  jmp clampHCode
+  db 90
+clampHRet:
+
+"MinaTheHollower.exe"+960C9D:
+  jmp camYCode
+  db 90 90 90 90
+camYRet:
+
+"MinaTheHollower.exe"+1E0568:
+  mulss xmm0,[autohF]
+
 minaHud:
   jmp hudCode
   db 90 90 90 90 90 90 90 90 90 90
@@ -1363,6 +1955,30 @@ nbRet5:
   mulss xmm10,[hudWf]
 
 [DISABLE]
+"MinaTheHollower.exe"+16922:
+  db 8B 05 D8 3A 00 01
+"MinaTheHollower.exe"+17362:
+  db 8B 05 98 30 00 01
+"MinaTheHollower.exe"+17DA2:
+  db 8B 05 58 26 00 01
+"MinaTheHollower.exe"+95F389:
+  db 8B 05 71 B0 6B 00
+"MinaTheHollower.exe"+95F3A9:
+  db 8B 05 51 B0 6B 00
+"MinaTheHollower.exe"+9671FC:
+  db 8B 05 FE 31 6B 00
+"MinaTheHollower.exe"+A41B09:
+  db 8B 05 F1 88 5D 00
+"MinaTheHollower.exe"+A41CF1:
+  db 8B 0D 09 87 5D 00
+"MinaTheHollower.exe"+B2438C:
+  db 8B 05 6E 60 4F 00
+"MinaTheHollower.exe"+960B44:
+  db 8B 05 B6 98 6B 00
+"MinaTheHollower.exe"+960C9D:
+  db 44 0F 28 84 24 80 00 00 00
+"MinaTheHollower.exe"+1E0568:
+  db F3 0F 59 05 3C 02 DB 00
 "MinaTheHollower.exe"+583E20:
   db 48 8B C4 55 41 54
 "MinaTheHollower.exe"+584910:
@@ -1628,6 +2244,144 @@ dealloc(minaCave)
           <Address>bmHudDbg</Address>
         </CheatEntry>
         <CheatEntry>
+          <ID>970</ID>
+          <Description>"Tall part T: render size uses tall height"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>partT</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>971</ID>
+          <Description>"Tall part R: camera size readers use tall height"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>partR</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>972</ID>
+          <Description>"Tall part G: game height value + room clamp follow tall height"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>partG</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>969</ID>
+          <Description>"Tall part G mode: 1 = game height value stays at full tall height, 0 = follows the room"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>gStatic</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>973</ID>
+          <Description>"Tall part D: draw area uses tall height"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>partD</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>974</ID>
+          <Description>"Tall part C: world clip uses tall height"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>partC</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>9903</ID>
+          <Description>"HUD sits at the real screen bottom on tall screens (1 = on, 0 = off)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>hudDown</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>9904</ID>
+          <Description>"Part C box: 1 = lined up with the bottom, 0 = centred"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>clipBot</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>9909</ID>
+          <Description>"Tall screens: move the whole UI layer down in gameplay, not just the HUD (1 = on, 0 = off)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>yAll</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>9913</ID>
+          <Description>"DEBUG height target last check"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>dbgTgt</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>9914</ID>
+          <Description>"DEBUG checks that aimed below tall height"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>dbgLow</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>9915</ID>
+          <Description>"DEBUG checks where auto height was 144"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>dbgAh</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>9916</ID>
+          <Description>"DEBUG room height seen by the height check"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>dbgRm</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>9917</ID>
+          <Description>"DEBUG height check path (1-4)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>dbgBr</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>9918</ID>
+          <Description>"Menus (pause, profile): game height value drops to 144 (1 = on, 0 = off)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>gPause</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>9912</ID>
+          <Description>"DEBUG size checks so far (should climb every frame)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>chkCnt</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>9901</ID>
+          <Description>"Part C only clips the world layer (1 = yes, 0 = all layers like before)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>cWorld</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>975</ID>
+          <Description>"TALL VIEW MASTER SWITCH: 1 = on, 0 = off (tick the table with 0, then set 1)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>vOn</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>976</ID>
+          <Description>"Tall height: 0 = auto from screen, or force e.g. 160 / 192"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>baseh</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>977</ID>
+          <Description>"Auto-detected tall height (debug)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>autoh</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>978</ID>
+          <Description>"Height in use right now (debug)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>curh</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>979</ID>
+          <Description>"Current room height in pixels (debug)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>roomh</Address>
+        </CheatEntry>
+<CheatEntry>
+          <ID>980</ID>
+          <Description>"Centre rooms shorter than the screen (1 = on, 0 = off)"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>vcenter</Address>
+        </CheatEntry>
+<CheatEntry>
           <ID>27</ID>
           <Description>"Rooms between 16:9 and screen width: 1 = show whole room while the HUD is up, 0 = always 16:9"</Description>
           <VariableType>4 Bytes</VariableType>

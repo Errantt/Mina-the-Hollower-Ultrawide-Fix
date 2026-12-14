@@ -38,8 +38,9 @@ def rp(old,new):
     assert body.count(old)==1,old; body=body.replace(old,new)
 # width cap for the automatic width (0 = no cap); 32:9 needs it off
 rp("  mov eax,#256\nhaveBase:\n","  mov eax,#256\n  mov ecx,[maxw]\n  test ecx,ecx\n  jz haveBase\n  cmp eax,ecx\n  jle haveBase\n  mov eax,ecx\nhaveBase:\n")
-rp("minaCave:\nbasew:\n","minaCave:\nmaxw:\n  dd 0\nbasew:\n")
+rp("minaCave:\n","minaCave:\nmaxw:\n  dd 0\n")
 body=body.replace('minaCave:\n','',1)
+
 LABELS=set(re.findall(r'^([A-Za-z_][A-Za-z0-9_]*):',body,re.M))
 lines=[]
 for raw in body.split('\n'):

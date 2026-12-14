@@ -47,6 +47,7 @@ SITES={ # name: (rva, patch length)
  'clamp':(0x960b19,6),'clip':(0x14bac8,9),'hb':(0x235167,7),
  'nb0':(0x583E20,6),'nb1':(0x584910,7),'nb2':(0x584FB0,7),'nb3':(0x5854E0,11),'nb4':(0xA031E0,7),'nb5':(0x9FA490,7),
  'mw0':(0x583ECC,9),'mw1':(0x584963,9),'mw2':(0x585063,9),'mw3':(0x58553C,9),'mw4':(0xA03209,8),'mw5':(0x9FA8D7,9),
+ 'clampH':(0x960b44,6),'camY':(0x960c9d,9),'dmul':(0x1e0568,8),
  # instructions that reference globals: lea reg,[rip+disp32]
 }
 out=[]
@@ -58,7 +59,7 @@ json.dump(out,open(sys.argv[2],'w'),indent=1)
 
 import subprocess as sp
 dis=open('/home/claude/dis.txt').read()
-for k,tgt in [('refUI',0x145257100),('refHudCam',0x14108bab0),('refRectVt',0x140edd330)]:
+for k,tgt in [('refUI',0x145257100),('refHudCam',0x14108bab0),('refRectVt',0x140edd330),('refWorldCam',0x14108bc50)]:
     cands=[int(m.group(1),16)-0x140000000 for m in re.finditer(r'^\s*([0-9a-f]+):\t(?:48|4c) 8d [0-9a-f]{2} .{12}\s*\tlea .*# 0x%x$'%tgt,dis,re.M)]
     done=False
     for c in cands:

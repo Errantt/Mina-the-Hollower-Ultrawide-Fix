@@ -4,6 +4,8 @@
 
 A fix that makes Mina the Hollower use the full width of an ultrawide screen without stretching anything. You just see more of the world to the sides (Hor+), and the pixels stay square.
 
+**New in 1.1:** 16:10 support. Screens taller than 16:9, like the Steam Deck, get the same treatment: you see more of the room above and below (Vert+) instead of black bars.
+
 Tried my best to keep it looking like something the devs could have shipped instead of being bolted on.
 
 ## What it does
@@ -13,6 +15,7 @@ Tried my best to keep it looking like something the devs could have shipped inst
 - Cutscenes stay 16:9 with black bars on the sides, the way they were made.
 - The HUD stays in the middle 16:9 area by default, and the black HUD bar along the bottom runs the full width of the screen.
 - Menus, the pause screen and loading screens look the same as they do at 16:9.
+- On taller screens (16:10, like the Steam Deck) gameplay fills the full height, the HUD sits at the bottom of the screen, and rooms that are shorter than your screen open up only to their own height.
 
 There's also an optional spanned HUD that pushes the HUD out to the screen edges. It works, but various elements are still 16:9 so there can be some inconsistency from the normal game. Dialogue boxes over HUD elements and the HUD elements not aligning in the pause menu are the two I've caught. If that doesn't bother you, turn it on in the INI.
 
@@ -37,6 +40,8 @@ Editable in `MinaUltrawideFix.ini`. Each option is explained in within the .ini.
 | `FitRoomWidth` | 1 | Narrow rooms open to their own width. 0 keeps them at 16:9. |
 | `CutscenesIn16x9` | 1 | Keeps cutscenes pillarboxed. |
 | `WidthOverride` | 0 | Forces a view width in game pixels. 0 picks it from your screen. |
+| `TallScreens` | 1 | Fills screens taller than 16:9 (Steam Deck). 0 keeps the original height. |
+| `VerticalClip` | 1 | Cuts the view off at a short room's own height. Set to 0 if you get crashes entering rooms. |
 
 ## Game versions
 
@@ -44,9 +49,9 @@ I built and tested this on the GOG version. It finds the game code by pattern, n
 
 ## Steam Deck / Linux
 
-The Steam Deck's screen is 16:10, which is taller than 16:9, not wider, so this fix doesn't change anything there. It's for wider screens. I might have something coming for this in an update as I'm targeting 4:3 support eventually and the work should carry over. 
+The Steam Deck's screen is 16:10, which is taller than 16:9. As of 1.1 the fix supports 16:10, so the game fills the whole Deck screen instead of showing black bars at the top and bottom.
 
-If you're running the game through Proton on a wider display, add this to the game's launch options in Steam so the fix gets loaded:
+The game runs through Proton there, so add this to the game's launch options in Steam so the fix gets loaded:
 
 ```
 WINEDLLOVERRIDES="version=n,b" %command%
@@ -55,6 +60,7 @@ WINEDLLOVERRIDES="version=n,b" %command%
 ## Known issues
 
 - A room-to-room scroll can briefly show a gap in the HUD bar.
+- At 16:10, cutscenes may not show things as intended. They fill the taller screen too, so you can see a little extra picture above and below that wasn't meant to be in frame.
 - Various visual inconsistencies with spanned HUD. Dialogue boxes overlap and the HUD isn't centered to the pause menu as described above. 
 
 ## Reporting issues

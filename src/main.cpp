@@ -1,5 +1,5 @@
 // Mina the Hollower Ultrawide Fix - ASI plugin
-// Port of the v39 Cheat Engine table. The patched code ("cave") is assembled from the table
+// Port of the Cheat Engine table in cave/. The patched code ("cave") is assembled from the table
 // at build time (tools/ce2gas.py + tools/genhdr.py); this file finds the game addresses,
 // places the cave next to the game, links it and installs the jumps.
 #include <windows.h>
@@ -11,7 +11,7 @@
 #include "cave_gen.h"
 
 #define FIX_NAME "MinaUltrawideFix"
-#define FIX_VERSION "1.0.0"
+#define FIX_VERSION "1.1.0"
 
 static HMODULE gSelf;
 static FILE* gLog;
@@ -33,6 +33,8 @@ struct Config {
     int barHeight = 16;
     int fitRoom = 1;
     int cutscenes169 = 1;
+    int tallScreens = 1;
+    int verticalClip = 1;
 } cfg;
 
 static std::string Dir()
@@ -56,6 +58,8 @@ static void ReadConfig(const std::string& ini)
     cfg.barHeight      = get("HUD", "HUDBarHeight", 16);
     cfg.fitRoom        = get("View", "FitRoomWidth", 1);
     cfg.cutscenes169   = get("View", "CutscenesIn16x9", 1);
+    cfg.tallScreens    = get("View", "TallScreens", 1);
+    cfg.verticalClip   = get("View", "VerticalClip", 1);
     if (cfg.widthOverride) {
         cfg.widthOverride &= ~1;
         if (cfg.widthOverride < 256) cfg.widthOverride = 256;
@@ -181,7 +185,8 @@ static bool Install()
 
     const char* need[] = { "chk","mk","scl","cam","hud","clamp","clip","hb",
                            "nb0","nb1","nb2","nb3","nb4","nb5","mw0","mw1","mw2","mw3","mw4","mw5",
-                           "refUI","refHudCam","refRectVt" };
+                           "clampH","camY","dmul",
+                           "refUI","refHudCam","refRectVt","refWorldCam" };
     struct Site { const char* name; uint8_t* at; };
     std::vector<Site> s;
     for (auto n : need) {
@@ -207,7 +212,18 @@ static bool Install()
     uint8_t* gUI = RipTarget(at("refUI") + 7, at("refUI") + 3);
     uint8_t* gHudCam = RipTarget(at("refHudCam") + 7, at("refHudCam") + 3);
     uint8_t* gRectVt = RipTarget(at("refRectVt") + 7, at("refRectVt") + 3);
+    uint8_t* gWorldCam = RipTarget(at("refWorldCam") + 7, at("refWorldCam") + 3);
     if (*(float*)g256 != 256.0f) { Log("Width constant isn't 256."); return false; }
+
+    // tall screens: virtual height, read by the camera clamp next to the width one
+    uint8_t* clampH = at("clampH");
+    uint8_t* gHeight = RipTarget(clampH + 6, clampH + 2);        // virtual height (0x101A400 on GOG)
+    if (gHeight != gWidth - 0xC) { Log("Height global isn't next to the width."); return false; }
+    uint8_t* dmul = at("dmul");                                   // mulss xmm0,[144.0] in the draw area setup
+    if (memcmp(dmul - 8, "\xF3\x0F\x10\x05", 4) || RipTarget(dmul, dmul - 4) != gUnit ||
+        *(float*)RipTarget(dmul + 8, dmul + 4) != 144.0f) {
+        Log("Unexpected code at the draw area site."); return false;
+    }
 
     // the eight other readers of the virtual width: mov eax/ecx,[width]
     std::vector<uint8_t*> wsEax, wsEcx;
@@ -219,6 +235,18 @@ static bool Install()
     }
     if (wsEax.size() != 7 || wsEcx.size() != 1) {
         Log("Found %d/%d width readers (expected 7/1).", (int)wsEax.size(), (int)wsEcx.size());
+        return false;
+    }
+    // the nine other readers of the virtual height: mov eax/ecx,[height]
+    std::vector<uint8_t*> hsEax, hsEcx;
+    for (size_t i = 0; i + 6 <= gTextSize; i++) {
+        uint8_t* p = gText + i;
+        if (p[0] != 0x8B || (p[1] != 0x05 && p[1] != 0x0D)) continue;
+        if (RipTarget(p + 6, p + 2) != gHeight || p == clampH) continue;
+        (p[1] == 0x05 ? hsEax : hsEcx).push_back(p);
+    }
+    if (hsEax.size() != 8 || hsEcx.size() != 1) {
+        Log("Found %d/%d height readers (expected 8/1).", (int)hsEax.size(), (int)hsEcx.size());
         return false;
     }
     // HUD layout multiplies must read the 256 constant
@@ -239,6 +267,8 @@ static bool Install()
     };
     setExt("EXE_101A40C", gWidth);
     setExt("EXE_101A3FC", gUnit);
+    setExt("EXE_101A400", gHeight);
+    setExt("EXE_108BC50", gWorldCam);
     setExt("EXE_9FA490", at("nb5"));
     setExt("EXE_A031E0", at("nb4"));
     setExt("EXE_5257100", gUI);
@@ -264,6 +294,16 @@ static bool Install()
         char r[8]; sprintf(r, "wsr%d", i);
         setExt(r, wsSite[i] + 6);
     }
+    // height readers in address order; the ecx one is the eighth (hs7)
+    uint8_t* hsSite[9];
+    for (int i = 0, k = 0; i < 9; i++) hsSite[i] = (i == 7) ? hsEcx[0] : hsEax[k++];
+    if (!(hsSite[6] < hsSite[7] && hsSite[7] < hsSite[8])) { Log("Height readers out of order."); return false; }
+    for (int i = 0; i < 9; i++) {
+        char r[8]; sprintf(r, "hsr%d", i);
+        setExt(r, hsSite[i] + 6);
+    }
+    setExt("clampHRet", clampH + 6);
+    setExt("camYRet", at("camY") + 9);
     for (int i = 0; i < cave::X_COUNT; i++) {
         if (!ext[i]) { Log("Unresolved symbol %s.", cave::kExtNames[i]); return false; }
     }
@@ -282,6 +322,8 @@ static bool Install()
     *(int32_t*)(cv + cave::s_stripPx) = cfg.barHeight;
     *(int32_t*)(cv + cave::s_fitroom) = cfg.fitRoom ? 1 : 0;
     *(int32_t*)(cv + cave::s_automode) = cfg.cutscenes169 ? 1 : 0;
+    *(int32_t*)(cv + cave::s_vOn) = cfg.tallScreens ? 1 : 0;
+    *(int32_t*)(cv + cave::s_partC) = cfg.verticalClip ? 1 : 0;
     FlushInstructionCache(GetCurrentProcess(), cv, 0x2000);
 
     // jumps into the cave
@@ -296,6 +338,15 @@ static bool Install()
     const uint32_t wsCode[8] = { cave::s_ws0, cave::s_ws1, cave::s_ws2, cave::s_ws3,
                                  cave::s_ws4, cave::s_ws5, cave::s_ws6, cave::s_ws7 };
     for (int i = 0; i < 8; i++) JmpPatch(wsSite[i], cv + wsCode[i], 6);
+    const uint32_t hsCode[9] = { cave::s_hs0, cave::s_hs1, cave::s_hs2, cave::s_hs3, cave::s_hs4,
+                                 cave::s_hs5, cave::s_hs6, cave::s_hs7, cave::s_hs8 };
+    for (int i = 0; i < 9; i++) JmpPatch(hsSite[i], cv + hsCode[i], 6);
+    JmpPatch(clampH, cv + cave::s_clampHCode, 6);
+    JmpPatch(at("camY"), cv + cave::s_camYCode, 9);
+    {
+        int32_t d = (int32_t)((cv + cave::s_autohF) - (dmul + 8));
+        WriteCode(dmul + 4, (uint8_t*)&d, 4);
+    }
 
     if (cfg.spannedHud) {
         const uint32_t nbCode[6] = { cave::s_nbEnt0, cave::s_nbEnt1, cave::s_nbEnt2,
@@ -322,8 +373,9 @@ static void Init()
     gLog = fopen((dir + FIX_NAME ".log").c_str(), "w");
     Log(FIX_NAME " v" FIX_VERSION);
     ReadConfig(dir + FIX_NAME ".ini");
-    Log("Enabled=%d SuperUltrawide=%d WidthOverride=%d SpannedHUD=%d FullWidthHUDBar=%d HUDBarHeight=%d FitRoomWidth=%d CutscenesIn16x9=%d",
-        cfg.enabled, cfg.superUltrawide, cfg.widthOverride, cfg.spannedHud, cfg.fullWidthBar, cfg.barHeight, cfg.fitRoom, cfg.cutscenes169);
+    Log("Enabled=%d SuperUltrawide=%d WidthOverride=%d SpannedHUD=%d FullWidthHUDBar=%d HUDBarHeight=%d FitRoomWidth=%d CutscenesIn16x9=%d TallScreens=%d VerticalClip=%d",
+        cfg.enabled, cfg.superUltrawide, cfg.widthOverride, cfg.spannedHud, cfg.fullWidthBar, cfg.barHeight, cfg.fitRoom, cfg.cutscenes169,
+        cfg.tallScreens, cfg.verticalClip);
     if (!cfg.enabled) { Log("Disabled in the INI."); return; }
     if (!Install()) Log("Not installed: the game was left unchanged. This game version may not be supported.");
 }
